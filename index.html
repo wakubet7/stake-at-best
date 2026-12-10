@@ -718,6 +718,28 @@ ul { list-style: none; }
 .val-bad { color: var(--red-hot); }
 .stars { color: var(--gold); }
 
+/* WHY SECTION - desktop layout only (screens wider than 1024px) */
+@media (min-width: 1025px) {
+  #why { padding: 80px 0; }
+  .why-grid { column-gap: 40px; row-gap: 0; align-items: stretch; }
+  .why-left { display: contents; }
+  .why-grid .section-tag,
+  .why-grid .section-title,
+  .why-grid .section-sub { grid-column: 1 / -1; text-align: center; }
+  .why-grid .section-tag { justify-self: center; }
+  .why-grid .section-sub { margin: 0 auto 44px; max-width: 620px; }
+  .why-list { gap: 14px; }
+  .why-item { flex: 1; align-items: center; padding: 18px 26px; }
+  .why-icon {
+    display: grid; place-items: center;
+    width: 58px; height: 58px; border-radius: 14px;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid var(--border-glow);
+    font-size: 1.7rem; filter: none;
+  }
+  .why-visual { gap: 20px; }
+}
+
 /* ============================================
    AFFILIATE SECTION
    ============================================ */
@@ -1644,7 +1666,7 @@ footer {
 <section id="why">
   <div class="container">
     <div class="why-grid">
-      <div>
+      <div class="why-left">
         <div class="section-tag reveal">Why 1xBet?</div>
         <h2 class="section-title reveal">Better Odds. <span>Bigger</span> Wins.</h2>
         <p class="section-sub reveal">We stack up favourably against every competitor on the market. Here's why millions choose 1xBet every day.</p>
