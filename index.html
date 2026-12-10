@@ -787,6 +787,26 @@ ul { list-style: none; }
 .aff-val { font-family: var(--font-display); font-size: 2rem; color: var(--gold); }
 .aff-sub { font-size: 0.8rem; color: var(--text-muted); }
 
+/* AFFILIATE SECTION - desktop layout only (screens wider than 1024px) */
+@media (min-width: 1025px) {
+  #affiliate { padding: 80px 0; }
+  .affiliate-grid { column-gap: 40px; row-gap: 0; align-items: stretch; }
+  .aff-left { display: contents; }
+  .affiliate-grid .section-tag,
+  .affiliate-grid .section-title,
+  .affiliate-grid .section-sub { grid-column: 1 / -1; text-align: center; }
+  .affiliate-grid .section-tag { grid-row: 1; justify-self: center; }
+  .affiliate-grid .section-title { grid-row: 2; }
+  .affiliate-grid .section-title br { display: none; }
+  .affiliate-grid .section-title span { margin-left: 0.28em; }
+  .affiliate-grid .section-sub { grid-row: 3; margin: 0 auto 44px; max-width: 620px; }
+  .aff-list { grid-column: 1; grid-row: 4; display: flex; flex-direction: column; gap: 14px; margin-bottom: 0 !important; }
+  .aff-list .why-item { margin-bottom: 0 !important; }
+  .affiliate-cards { grid-column: 2; grid-row: 4; grid-template-rows: 1fr 1fr; gap: 20px; }
+  .aff-card { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .aff-cta { grid-column: 1 / -1; grid-row: 5; margin-top: 44px; }
+}
+
 /* ============================================
    TESTIMONIALS
    ============================================ */
@@ -1767,11 +1787,11 @@ footer {
   <div class="affiliate-bg"></div>
   <div class="container">
     <div class="affiliate-grid">
-      <div>
+      <div class="aff-left">
         <div class="section-tag reveal">Affiliate Program</div>
         <h2 class="section-title reveal">Earn Money as a<br><span>1xBet Partner</span></h2>
         <p class="section-sub reveal">Join thousands of affiliates worldwide earning passive income by promoting the world's leading betting platform. No cap on earnings.</p>
-        <div style="margin-bottom:24px;" class="reveal">
+        <div style="margin-bottom:24px;" class="reveal aff-list">
           <div class="why-item" style="margin-bottom:12px;">
             <span class="why-icon">💰</span>
             <div class="why-text">
@@ -1794,7 +1814,7 @@ footer {
             </div>
           </div>
         </div>
-        <div style="display:flex;justify-content:center;"><a href="https://reffpa.com/L?tag=d_52358m_2528c_&site=52358&ad=2528" class="btn btn-primary reveal" target="_blank" rel="noopener">🤝 Become a Partner</a></div>
+        <div class="aff-cta" style="display:flex;justify-content:center;"><a href="https://reffpa.com/L?tag=d_52358m_2528c_&site=52358&ad=2528" class="btn btn-primary reveal" target="_blank" rel="noopener">🤝 Become a Partner</a></div>
       </div>
       <div class="affiliate-cards reveal">
         <div class="aff-card">
