@@ -438,6 +438,11 @@ ul { list-style: none; }
   position: relative;
   overflow: hidden;
   cursor: default;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  align-items: center;
+  align-content: start;
 }
 .feature-card::before {
   content: '';
@@ -455,8 +460,9 @@ ul { list-style: none; }
   box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(0,212,255,0.1);
 }
 .feature-icon {
-  font-size: 2.5rem;
-  margin-bottom: 16px;
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 0;
   display: block;
   filter: drop-shadow(0 0 10px rgba(0,212,255,0.4));
 }
@@ -465,10 +471,10 @@ ul { list-style: none; }
   font-size: 1.05rem;
   font-weight: 500;
   letter-spacing: 0.05em;
-  margin-bottom: 8px;
+  margin-bottom: 0;
   color: var(--text-white);
 }
-.feature-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
+.feature-card p { grid-column: 1 / -1; margin-top: 14px; font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; }
 
 /* ============================================
    SPORTS SECTION
@@ -805,6 +811,22 @@ ul { list-style: none; }
   .affiliate-cards { grid-column: 2; grid-row: 4; grid-template-rows: 1fr 1fr; gap: 20px; }
   .aff-card { display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .aff-cta { grid-column: 1 / -1; grid-row: 5; margin-top: 44px; }
+}
+
+/* WHY + AFFILIATE headings - centered on phone and tablet (1024px and below) */
+@media (max-width: 1024px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .why-left > .section-tag,
+  .aff-left > .section-tag {
+    display: block; width: fit-content;
+    margin-left: auto; margin-right: auto;
+  }
+  .why-left > .section-title,
+  .aff-left > .section-title,
+  .why-left > .section-sub,
+  .aff-left > .section-sub { text-align: center; }
+  .why-left > .section-sub,
+  .aff-left > .section-sub { margin-left: auto; margin-right: auto; }
 }
 
 /* ============================================
