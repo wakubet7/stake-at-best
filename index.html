@@ -1281,6 +1281,7 @@ footer {
         <a href="#sports">Sports</a>
         <a href="#casino">Casino</a>
         <a href="#app-download">📱 App</a>
+        <a href="#articles">📝 Articles</a>
         <a href="#affiliate">Partners</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -1299,6 +1300,7 @@ footer {
     <a href="#sports">Sports</a>
     <a href="#casino">Casino</a>
     <a href="#app-download">📱 Download App</a>
+    <a href="#articles">📝 Articles</a>
     <a href="#affiliate">Partners</a>
     <a href="#testimonials">Reviews</a>
     <a href="#faq">FAQ</a>
@@ -1918,6 +1920,73 @@ footer {
     </div>
   </div>
 </section>
+
+<!-- ============================================
+     ARTICLES (betting & casino)
+     ============================================ -->
+<style>
+#articles{padding:90px 0;background:var(--bg-dark);}
+.art-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.art-card{background:var(--bg-card);border:1px solid var(--border-glow);border-radius:var(--radius-lg);padding:24px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:var(--transition);text-align:left;color:inherit;font:inherit;}
+.art-card:hover{transform:translateY(-4px);border-color:var(--neon-blue);box-shadow:var(--shadow-neon);}
+.art-cat{align-self:flex-start;font-family:var(--font-head);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:3px 12px;border-radius:999px;}
+.art-card h3{font-family:var(--font-head);font-size:1.25rem;line-height:1.3;color:var(--text-white);}
+.art-card p{font-size:.9rem;line-height:1.6;color:var(--text-muted);flex:1;}
+.art-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text-muted);}
+.art-more{color:var(--neon-blue);font-family:var(--font-head);font-weight:600;letter-spacing:.05em;}
+.art-empty{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed var(--border-glow);border-radius:var(--radius-lg);color:var(--text-muted);}
+@media (max-width:1024px){.art-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:640px){.art-grid{grid-template-columns:1fr;}#articles{padding:64px 0;}}
+</style>
+<section id="articles">
+  <div class="container">
+    <div class="center reveal">
+      <div class="section-tag">Articles</div>
+      <h2 class="section-title">Betting &amp; Casino <span>Articles</span></h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;">Tips, guides and strategies to help you bet smarter and play responsibly.</p>
+    </div>
+    <div class="art-grid" id="art-grid"></div>
+  </div>
+</section>
+<script>
+/* ARTICLES cards (generated; each opens its own page at /articles/<slug>.html) */
+const ARTICLES = [
+ {
+  "slug": "5-smart-betting-habits-for-beginners",
+  "title": "5 Smart Betting Habits Every Beginner Should Learn",
+  "category": "Betting Tips",
+  "date": "2026-12-12",
+  "excerpt": "Simple habits that protect your bankroll and help you bet with a clear head instead of chasing losses."
+ },
+ {
+  "slug": "over-1-5-goals-vs-double-chance",
+  "title": "Over 1.5 Goals vs Double Chance: Which Market Suits You?",
+  "category": "Betting Tips",
+  "date": "2026-12-10",
+  "excerpt": "Two popular low-risk markets explained, with what each one covers and when it tends to make sense."
+ },
+ {
+  "slug": "casino-slots-basics-rtp-volatility",
+  "title": "Casino Slots Basics: RTP, Volatility and Bankroll Tips",
+  "category": "Casino",
+  "date": "2026-12-08",
+  "excerpt": "Understand how slots work, what RTP and volatility mean, and how to play for fun without overspending."
+ }
+];
+(function(){
+  const grid=document.getElementById('art-grid');
+  if(!grid)return;
+  const BASE='https://www.stakeatbest.com/articles/';
+  function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function fmt(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}}
+  if(!ARTICLES.length){grid.innerHTML='<div class="art-empty">📝 Articles coming soon. Check back shortly!</div>';}
+  ARTICLES.forEach(a=>{
+    const l=document.createElement('a');l.className='art-card';l.href=BASE+a.slug+'.html';
+    l.innerHTML='<span class="art-cat">'+esc(a.category||'Betting')+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt||'')+'</p><div class="art-meta"><span>'+esc(fmt(a.date))+'</span><span class="art-more">Read article →</span></div>';
+    grid.appendChild(l);
+  });
+})();
+</script>
 
 <!-- ============================================
      FAQ
