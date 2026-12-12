@@ -1934,6 +1934,7 @@ footer {
 .art-card p{font-size:.9rem;line-height:1.6;color:var(--text-muted);flex:1;}
 .art-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--text-muted);}
 .art-more{color:var(--neon-blue);font-family:var(--font-head);font-weight:600;letter-spacing:.05em;}
+.art-all{margin-top:32px;}
 .art-empty{grid-column:1/-1;text-align:center;padding:48px 20px;border:1px dashed var(--border-glow);border-radius:var(--radius-lg);color:var(--text-muted);}
 @media (max-width:1024px){.art-grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:640px){.art-grid{grid-template-columns:1fr;}#articles{padding:64px 0;}}
@@ -1946,6 +1947,7 @@ footer {
       <p class="section-sub" style="margin-left:auto;margin-right:auto;">Tips, guides and strategies to help you bet smarter and play responsibly.</p>
     </div>
     <div class="art-grid" id="art-grid"></div>
+    <div class="art-all center"><a class="btn btn-primary" href="https://www.stakeatbest.com/articles/" id="art-all-link">See All Articles →</a></div>
   </div>
 </section>
 <script>
@@ -1979,8 +1981,8 @@ const ARTICLES = [
   const BASE='https://www.stakeatbest.com/articles/';
   function esc(t){const d=document.createElement('div');d.textContent=t;return d.innerHTML;}
   function fmt(d){try{return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});}catch(e){return d;}}
-  if(!ARTICLES.length){grid.innerHTML='<div class="art-empty">📝 Articles coming soon. Check back shortly!</div>';}
-  ARTICLES.forEach(a=>{
+  if(!ARTICLES.length){document.getElementById('art-all-link').parentNode.style.display='none';grid.innerHTML='<div class="art-empty">📝 Articles coming soon. Check back shortly!</div>';}
+  ARTICLES.slice(0,3).forEach(a=>{
     const l=document.createElement('a');l.className='art-card';l.href=BASE+a.slug+'.html';
     l.innerHTML='<span class="art-cat">'+esc(a.category||'Betting')+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.excerpt||'')+'</p><div class="art-meta"><span>'+esc(fmt(a.date))+'</span><span class="art-more">Read article →</span></div>';
     grid.appendChild(l);
